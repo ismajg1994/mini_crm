@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini CRM – Garro Javier Ismael</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Mini CRM</h1>
+      <p class="subtitle">Registro y seguimiento de clientes — simple, limpio y profesional</p>
+    </div>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h2>Agregar cliente</h2>
+      <form id="form-client">
+        <label>Nombre
+          <input id="name" required placeholder="Ej: Ana Pérez" />
+        </label>
+        <label>Email
+          <input id="email" type="email" placeholder="ana@email.com" />
+        </label>
+        <label>Teléfono
+          <input id="phone" placeholder="+54 9 11 1234 5678" />
+        </label>
+        <label>Notas
+          <textarea id="notes" rows="3" placeholder="Contexto, próxima acción..."></textarea>
+        </label>
+        <div class="actions">
+          <button id="saveBtn" type="submit">Guardar cliente</button>
+          <button id="clearBtn" type="button" class="alt">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Clientes</h2>
+      <div id="clientsList" class="table-wrap">
+        <!-- Lista generada por JS -->
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Asistente de mensajes (IA asistida)</h2>
+      <p class="muted">Usa plantillas rápidas para redactar mensajes. Luego copia y pega en tu cliente de email o en ChatGPT para expandirlos.</p>
+      <label>Seleccionar plantilla
+        <select id="templateSelect">
+          <option value="followup">Seguimiento breve</option>
+          <option value="proposal">Propuesta comercial</option>
+          <option value="confirmation">Confirmación de reunión</option>
+          <option value="thankyou">Agradecimiento post-venta</option>
+        </select>
+      </label>
+      <label>Cliente (nombre)
+        <input id="aiClientName" placeholder="Ej: Ana Pérez" />
+      </label>
+      <label>Contexto / tema
+        <input id="aiContext" placeholder="Recordar reunión, enviar presupuesto, etc." />
+      </label>
+      <div class="actions">
+        <button id="generateBtn" type="button">Generar mensaje</button>
+        <button id="copyBtn" type="button" class="alt">Copiar al portapapeles</button>
+      </div>
+      <pre id="aiOutput" class="ai-output" aria-live="polite"></pre>
+      <p class="muted small">Si querés expandir el mensaje con IA verdadera, <strong>copia el texto</strong> y pegalo en <em>chat.openai.com</em> o en la herramienta IA que prefieras.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© 2025 Garro Javier Ismael — Mini CRM · Data Entry · VA</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
